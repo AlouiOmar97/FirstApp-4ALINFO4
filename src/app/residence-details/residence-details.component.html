@@ -1,0 +1,12 @@
+<div class="container">
+  <h2>Residence Details</h2>
+  <div>
+    <img src="{{ residence?.image }}" alt="{{ residence?.name }}" height="300" width="400"/>
+    <p><b>Id : </b> {{ id }} </p>
+    <p><b>Name : </b> {{ residence?.name }} </p>
+    <p><b>Address : </b> {{ residence?.address }} </p>
+    <p><b>Status : </b> {{ residence?.status }} </p>
+   <!--<a routerLink="/residence"><i class="bi bi-arrow-left"></i> Back to List</a>-->
+    <button class="btn btn-link" (click)="goToList()"><i class="bi bi-arrow-left"></i>Return To List</button>
+  </div>
+</div>

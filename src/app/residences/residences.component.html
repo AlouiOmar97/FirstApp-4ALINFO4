@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <h1>List of Residences</h1>
+  <a routerLink="/residence/add" class="btn btn-primary mb-2">Add Residence</a>
+  <input type="text" class="form-control" placeholder="Search by name..." [(ngModel)]="search">
+  <div class="row">
+    <div class="col-4" *ngFor="let residence of listResidences">
+         <div class="card mt-4" style="width: 18rem;" *ngIf="residence.address.toLowerCase().includes(search.toLowerCase())">
+            <img src="{{residence.image}}" class="card-img-top" alt="{{residence.name}}">
+            <div class="card-body">
+                <h5 class="card-title">{{ residence.name }}</h5>
+                <p class="card-text" *ngIf="residence.location" ><b>Address : </b><i class="bi bi-geo-alt"></i> {{ residence.address }}</p>
+                <p class="card-text" *ngIf="residence.status =='En Construction'"><b>Status : </b><i class="bi bi-hammer"></i> En Construction</p>
+                <p class="card-text" *ngIf="residence.status =='Vendu'"><b>Status : </b><i class="bi bi-check"></i> Vendu</p>
+                <p class="card-text" *ngIf="residence.status =='Disponible'"><b>Status : </b><i class="bi bi-house-door"></i> Disponible</p>
+                <a class="btn btn-primary" [routerLink]="['/residence/details', residence.id]">Details</a>
+                <button class="btn btn-secondary m-1" (click)="showLocation(residence)">Show Location</button>
+                <button *ngIf="!residence.favorite" class="btn btn-warning m-1" (click)="addToFavorites(residence)">Like</button>
+            </div>
+        </div>
+
+    </div>
+  </div>
+
+  <div class="row mt-4" *ngIf="favoriteListed.length > 0">
+    <h3>Favorite Residences</h3>
+    <div class="col-4" *ngFor="let favorite of favoriteListed">
+         <div class="card mt-4" style="width: 18rem;">
+            <img src="{{favorite.image}}" class="card-img-top" alt="{{favorite.name}}">
+            <div class="card-body">
+                <h5 class="card-title">{{ favorite.name }}</h5>
+                <p class="card-text" *ngIf="favorite.location" >{{ favorite.address }}</p>
+                <p class="card-text" *ngIf="favorite.status =='En Construction'"><b>Status : </b><i class="bi bi-hammer"></i> En Construction</p>
+                <p class="card-text" *ngIf="favorite.status =='Vendu'"><b>Status : </b><i class="bi bi-check"></i> Vendu</p>
+                <p class="card-text" *ngIf="favorite.status =='Disponible'"><b>Status : </b><i class="bi bi-house-door"></i> Disponible</p>   
+                 <button class="btn btn-secondary m-1" (click)="showLocation(favorite)">Show Location</button>
+                <button *ngIf="!favorite.favorite" class="btn btn-warning m-1" (click)="addToFavorites(favorite)">Like</button>
+            </div>
+         </div> 
+</div>
