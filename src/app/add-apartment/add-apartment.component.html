@@ -1,1 +1,89 @@
-<p>add-apartment works!</p>
+<div class="container">
+    <h1>Add Apartment</h1>
+    <div>
+        <form [formGroup]="addApartmentForm">
+        <table>
+            <tr>
+                <td><label for="apartNum">Apartment Number: </label></td>
+                <td><input type="number" class="form-control" id="apartNum" formControlName="apartNum" name="apartNum"></td>
+                <div class="alert alert-danger m-2" *ngIf="apartNum?.errors?.['required'] && apartNum?.touched">Apartment Number is required.</div>
+            </tr>
+            <tr>
+                <td><label for="apartFloor">Floor Number: </label></td>
+                <td><input type="number" class="form-control" id="apartFloor" formControlName="floorNum" name="apartFloor"></td>
+                <div class="alert alert-danger m-2" *ngIf="floorNum?.errors?.['required'] && floorNum?.touched">Floor Number is required.</div>
+
+            </tr>
+            <tr>
+                <td><label for="surface">Surface: </label></td>
+                <td><input type="number" class="form-control" id="surface" formControlName="surface" name="surface"></td>
+                <div class="alert alert-danger m-2" *ngIf="surface?.errors?.['required'] && surface?.touched">Surface is required.</div>
+
+            </tr>
+            <tr>
+                <td><label for="terrace1">Terrace: </label></td>
+                <td>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" value="true" formControlName="terrace" name="terrace" id="terrace1">
+                        <label class="form-check-label" for="terrace1">
+                            Yes
+                        </label>
+                        </div>
+                        <div class="form-check">
+                        <input class="form-check-input" type="radio" value="false" formControlName="terrace" name="terrace" id="terrace2">
+                        <label class="form-check-label" for="terrace2">
+                            No
+                        </label>
+                    </div>
+                <div class="alert alert-danger m-2" *ngIf="terrace?.errors?.['required'] && terrace?.touched">Terrace is required.</div>
+
+                </td>
+            </tr>
+            <tr *ngIf="terrace.value == 'true'">
+                <td><label for="surfaceTerrace">Surface Terrace: </label></td>
+                <td><input type="number" class="form-control" id="surfaceTerrace" formControlName="surfaceterrace" name="surfaceTerrace"></td>
+                <div class="alert alert-danger m-2" *ngIf="surfaceterrace?.errors?.['required'] && surfaceterrace?.touched">Surface Terrace is required.</div>
+
+            </tr>
+            <tr>
+                <td><label for="category1">Category: </label></td>
+                <td>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" value="S+1" formControlName="category" name="category" id="category1">
+                        <label class="form-check-label" for="category1">
+                            S+1
+                        </label>
+                        </div>
+                        <div class="form-check">
+                        <input class="form-check-input" type="radio" value="S+2" formControlName="category" name="category" id="category2">
+                        <label class="form-check-label" for="category2">
+                            S+2
+                        </label>
+                        </div>
+                        <div class="form-check">
+                        <input class="form-check-input" type="radio" value="S+3" formControlName="category" name="category" id="category3">
+                        <label class="form-check-label" for="category3">
+                            S+3
+                        </label>
+                    </div>
+                    <div class="alert alert-danger m-2" *ngIf="category?.errors?.['required'] && category?.touched">Category is required.</div>
+
+                </td>
+            </tr>
+            <tr>
+                <td><label for="residence">Residence: </label></td>
+                <td><input type="number" class="form-control" id="residence" formControlName="ResidenceId" name="residence"></td>
+                <div class="alert alert-danger m-2" *ngIf="ResidenceId?.errors?.['required'] && ResidenceId?.touched">Residence is required.</div>
+
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit" class="btn btn-primary" [disabled]="addApartmentForm.invalid" (click)="addApartment()" >Add</button>
+                </td>
+                <td>
+                    <button type="reset" class="btn btn-primary">Reset</button>
+                </td>
+        </table>
+        </form>
+    </div>
+</div>

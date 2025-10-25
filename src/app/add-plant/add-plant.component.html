@@ -1,0 +1,34 @@
+<div class="container">
+    <h1>Add Plant</h1>
+    <div class="offset-3 col-6">
+        <form [formGroup]="addPlantForm">
+            <div>
+                <label for="name">Name</label>
+                <input type="text" class="form-control" name="name" id="name" formControlName="name"/>
+                <div class="alert alert-danger m-1" *ngIf="name?.errors?.['required'] && (name?.touched || name?.dirty)">Name is required.</div>
+            </div>
+            <div>
+                <label for="species">Species</label>
+                <input type="text" class="form-control" name="species" id="species" formControlName="species"/>
+                <div class="alert alert-danger m-1" *ngIf="species?.errors?.['required'] && (species?.touched || species?.dirty)">Species is required.</div>
+            </div>
+            <div>
+                <label for="description">Description</label>
+                <textarea class="form-control" name="description" id="description" formControlName="description"></textarea>
+                <div class="alert alert-danger m-1" *ngIf="description?.errors?.['required'] && (description?.touched || description?.dirty)">Description is required.</div>
+                <div class="alert alert-danger m-1" *ngIf="description?.errors?.['minlength'] && (description?.touched || description?.dirty)">Description must be at least 10 characters long.</div>
+            </div>
+            <div>
+                <label for="addedDate">Added Date</label>
+                <input type="date" class="form-control" name="addedDate" id="addedDate" formControlName="addedDate"/>
+                <div class="alert alert-danger m-1" *ngIf="addedDate?.errors?.['required'] && (addedDate?.touched || addedDate?.dirty)">Added Date is required.</div>
+            </div>
+            <div>
+                <label for="wateringStatus">Watering Status</label>
+                <input type="text" class="form-control" name="wateringStatus" id="wateringStatus" formControlName="wateringStatus"/>
+                <div class="alert alert-danger m-1" *ngIf="wateringStatus?.errors?.['required'] && (wateringStatus?.touched || wateringStatus?.dirty)">Watering Status is required.</div>
+            </div>
+            <button type="submit" class="btn btn-primary" (click)="addPlant()" [disabled]="addPlantForm.invalid">Add Plant</button>
+        </form>
+    </div>
+</div>

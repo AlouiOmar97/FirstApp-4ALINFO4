@@ -1,0 +1,94 @@
+{
+  "residence": [
+    {
+      "id": "1",
+      "name": "El fel",
+      "address": "Borj Cedria",
+      "image": "../../assets/images/R1.jpg",
+      "status": "Disponible",
+      "location": false
+    },
+    {
+      "id": "2",
+      "name": "El yasmine",
+      "address": "Ezzahra",
+      "image": "../../assets/images/R2.jpg",
+      "status": "Disponible",
+      "location": false
+    },
+    {
+      "id": "3",
+      "name": "El Arij",
+      "address": "Rades",
+      "image": "../../assets/images/R3.jpg",
+      "status": "Vendu",
+      "location": false
+    },
+    {
+      "id": "4",
+      "name": "El Anber",
+      "address": "inconnu",
+      "image": "../../assets/images/R4.jpg",
+      "status": "En Construction",
+      "location": false
+    },
+    {
+      "name": "El fel 2222222 updated",
+      "address": "Borj Cedria",
+      "image": "../../assets/images/R1.jpg",
+      "status": "Disponible",
+      "location": false,
+      "id": "a19c"
+    },
+    {
+      "id": "f233",
+      "name": "abc",
+      "address": "abc",
+      "image": "../../assets/images/R2.jpg",
+      "status": "Disponible",
+      "location": false
+    },
+    {
+      "id": "592e",
+      "name": "abc",
+      "address": "abc",
+      "image": "../../assets/images/R2.jpg",
+      "status": "S+3",
+      "location": false
+    },
+    {
+      "id": "e593",
+      "name": "abc",
+      "address": "abcccc",
+      "image": "../../assets/images/R2.jpg",
+      "status": "En Construction",
+      "location": false
+    },
+    {
+      "id": "ace5",
+      "name": "abc",
+      "address": "test",
+      "image": "../../assets/images/R3.jpg",
+      "status": "Disponible",
+      "location": false
+    }
+  ],
+  "plant": [
+    {
+      "id": "1",
+      "name": "Monstera Deliciosa",
+      "species": "Monstera",
+      "description": "A tropical plant known for its large, glossy leaves with natural holes.",
+      "addedDate": "2023-10-01",
+      "wateringStatus": "À arroser"
+    },
+    {
+      "id": "23e1",
+      "name": "abc",
+      "species": "abc",
+      "description": "acbcccccccccccc",
+      "addedDate": "2025-12-31",
+      "wateringStatus": "À arroser"
+    }
+  ]
+}

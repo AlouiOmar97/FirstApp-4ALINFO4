@@ -10,12 +10,18 @@ import { AddResidenceComponent } from './add-residence/add-residence.component';
 import { UpdateResidenceComponent } from './update-residence/update-residence.component';
 import { AddApartmentComponent } from './add-apartment/add-apartment.component';
 import { UpdateApartmentComponent } from './update-apartment/update-apartment.component';
+import { PlantsComponent } from './plants/plants.component';
+import { AddPlantComponent } from './add-plant/add-plant.component';
+import { PlantDetailsComponent } from './plant-details/plant-details.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'apartment', component: ApartmentComponent },
-  { path: 'apartment/add', component: AddApartmentComponent },
+  { path: 'plant', component: PlantsComponent },
+  { path: 'plant/add', component: AddPlantComponent },
+  { path: 'plant/details/:id', component: PlantDetailsComponent },
+  { path: 'apartment/add/:id', component: AddApartmentComponent },
   { path: 'apartment/update/:id', component: UpdateApartmentComponent },
   { path: 'residence', component: ResidencesComponent },
   { path: 'residence/add', component: AddResidenceComponent },

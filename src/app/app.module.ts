@@ -16,6 +16,10 @@ import { AddResidenceComponent } from './add-residence/add-residence.component';
 import { UpdateResidenceComponent } from './update-residence/update-residence.component';
 import { UpdateApartmentComponent } from './update-apartment/update-apartment.component';
 import { AddApartmentComponent } from './add-apartment/add-apartment.component';
+import { HttpClientModule } from '@angular/common/http';
+import { PlantsComponent } from './plants/plants.component';
+import { PlantDetailsComponent } from './plant-details/plant-details.component';
+import { AddPlantComponent } from './add-plant/add-plant.component';
 
 @NgModule({
   declarations: [
@@ -30,7 +34,10 @@ import { AddApartmentComponent } from './add-apartment/add-apartment.component';
     AddResidenceComponent,
     UpdateResidenceComponent,
     UpdateApartmentComponent,
-    AddApartmentComponent
+    AddApartmentComponent,
+    PlantsComponent,
+    PlantDetailsComponent,
+    AddPlantComponent
   ],
   imports: [
     BrowserModule,
@@ -38,6 +45,7 @@ import { AddApartmentComponent } from './add-apartment/add-apartment.component';
     AppRoutingModule,
     ReactiveFormsModule,
     FormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

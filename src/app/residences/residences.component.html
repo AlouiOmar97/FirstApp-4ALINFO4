@@ -13,8 +13,12 @@
                 <p class="card-text" *ngIf="residence.status =='Vendu'"><b>Status : </b><i class="bi bi-check"></i> Vendu</p>
                 <p class="card-text" *ngIf="residence.status =='Disponible'"><b>Status : </b><i class="bi bi-house-door"></i> Disponible</p>
                 <a class="btn btn-primary" [routerLink]="['/residence/details', residence.id]">Details</a>
+                <a class="btn btn-success m-1" [routerLink]="['/residence/update', residence.id]">Update</a>
+                <a class="btn btn-danger m-1" (click)="deleteResidence(residence.id)">Delete</a>
                 <button class="btn btn-secondary m-1" (click)="showLocation(residence)">Show Location</button>
                 <button *ngIf="!residence.favorite" class="btn btn-warning m-1" (click)="addToFavorites(residence)">Like</button>
+                <a class="btn btn-primary" [routerLink]="['/apartment/add', residence.id]">Add Apartment</a>
+
             </div>
         </div>
 

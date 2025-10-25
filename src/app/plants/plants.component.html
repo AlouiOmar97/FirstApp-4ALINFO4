@@ -1,0 +1,20 @@
+<div class="container">
+    <h1>Plant List</h1>
+    <a routerLink="/plant/add">Add Plant</a>
+    <div *ngFor="let plant of plantsList">
+        <p><b>Name : </b>{{ plant.name }}</p>
+        <p><b>Species : </b>{{ plant.species }}</p>
+        <p><b>Description : </b>{{ plant.description }}</p>
+        <p><b>Date : </b>{{ plant.addedDate }}</p>
+        <p><b>Status : </b>{{ plant.wateringStatus }}</p>
+        <a class="btn btn-primary" [routerLink]="['/plant/details/', plant.id]">Details</a>
+        <button class="btn btn-warning m-2" (click)="updatePlantStatus(plant)">Toggle Status</button>
+        <button class="btn btn-danger m-2" (click)="deletePlant(plant.id)">Delete</button>
+        <hr/>
+    </div>
+
+    <div>
+        <p><b>Total Plants: </b>{{ plantsList.length }}</p>
+        <p><b>Latest Added Plant: </b>{{ latestAddedPlant.name }}</p>
+    </div>
+</div>

@@ -12,6 +12,34 @@
         <input type="text" class="form-control" formControlName="address" id="address">
         <div class="alert alert-danger m-2" *ngIf="address?.errors?.['required'] && address?.dirty" >Address is required.</div>
     </div>
+    <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+       <div class="form-check">
+                        <input class="form-check-input" type="radio" value="Disponible" formControlName="status" name="status" id="status1">
+                        <label class="form-check-label" for="status1">
+                            Disponible
+                        </label>
+                        </div>
+                        <div class="form-check">
+                        <input class="form-check-input" type="radio" value="En Construction" formControlName="status" name="status" id="status2">
+                        <label class="form-check-label" for="status2">
+                            En Construction
+                        </label>
+                        </div>
+                        <div class="form-check">
+                        <input class="form-check-input" type="radio" value="Vendu" formControlName="status" name="status" id="status3">
+                        <label class="form-check-label" for="status3">
+                            Vendu
+                        </label>
+                    </div>
+                    <div class="alert alert-danger m-2" *ngIf="status?.errors?.['required'] && status?.touched">Status is required.</div>
+
+    </div>
+    <div class="mb-3">
+        <label for="image" class="form-label">Image</label>
+        <input type="text" class="form-control" formControlName="image" id="image">
+        <div class="alert alert-danger m-2" *ngIf="image?.errors?.['required'] && image?.dirty" >Image is required.</div>
+    </div>
     <button type="submit" [disabled]="addResidenceForm.invalid" (click)="addResidence()" class="btn btn-primary">Add Residence</button>
     </form>
 
